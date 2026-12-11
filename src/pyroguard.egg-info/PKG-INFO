@@ -1,0 +1,10 @@
+Metadata-Version: 2.4
+Name: pyroguard
+Version: 0.1.0
+Summary: Local desktop fire and smoke detection monitor
+Requires-Python: >=3.10
+Requires-Dist: numpy>=1.24
+Requires-Dist: opencv-python>=4.8
+Requires-Dist: ultralytics>=8.2
+Provides-Extra: test
+Requires-Dist: pytest>=7.4; extra == "test"
