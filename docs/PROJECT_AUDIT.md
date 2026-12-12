@@ -21,7 +21,8 @@ The new implementation is intentionally local-only and modular:
 - `src/pyroguard/temporal.py`: persistence and disappearance filtering.
 - `src/pyroguard/engine.py`: background inference worker and metrics.
 - `src/pyroguard/alerts.py`: Windows asynchronous sound alerts with cooldown and acknowledgement.
-- `src/pyroguard/events.py`: local SQLite event history.
+- `src/pyroguard/events.py`: local JSON event history. The previous ignored
+  SQLite file is retained as legacy user data and is not opened by the app.
 - `src/pyroguard/main.py`: Tkinter desktop UI.
 
 The application fails closed when weights are absent or do not expose both

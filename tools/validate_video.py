@@ -19,17 +19,18 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("video", type=Path)
     parser.add_argument("--model", type=Path, required=True)
-    parser.add_argument("--stride", type=int, default=15,
-                        help="Run inference on every Nth decoded frame")
+    parser.add_argument(
+        "--stride", type=int, default=15, help="Run inference on every Nth decoded frame"
+    )
     parser.add_argument("--confidence", type=float, default=0.25)
     parser.add_argument("--imgsz", type=int, default=640)
     args = parser.parse_args()
     if args.stride < 1:
         parser.error("--stride must be positive")
 
-    config = DetectionConfig(model_path=args.model,
-                             confidence_threshold=args.confidence,
-                             inference_size=args.imgsz)
+    config = DetectionConfig(
+        model_path=args.model, confidence_threshold=args.confidence, inference_size=args.imgsz
+    )
     detector = UltralyticsFireSmokeDetector(config)
     temporal = TemporalAnalyzer(persistence_frames=2)
     capture = cv2.VideoCapture(str(args.video))
@@ -46,7 +47,7 @@ def main() -> None:
     class_frames: Counter[str] = Counter()
     class_detections: Counter[str] = Counter()
     confidence_max: dict[str, float] = {}
-    confidence_sum: Counter[str] = Counter()
+    confidence_sum: dict[str, float] = {}
     latency_sum = 0.0
     latency_max = 0.0
     first_frame: dict[str, int] = {}
@@ -76,7 +77,7 @@ def main() -> None:
             detections += 1
             present.add(kind)
             class_detections[kind] += 1
-            confidence_sum[kind] += detection.confidence
+            confidence_sum[kind] = confidence_sum.get(kind, 0.0) + detection.confidence
             confidence_max[kind] = max(confidence_max.get(kind, 0.0), detection.confidence)
             first_frame.setdefault(kind, frame_index)
             last_frame[kind] = frame_index
@@ -86,17 +87,24 @@ def main() -> None:
     wall_seconds = perf_counter() - started
     output = {
         "video": {
-            "path": str(args.video), "width": width, "height": height,
-            "fps": fps, "reported_frame_count": reported_frames,
+            "path": str(args.video),
+            "width": width,
+            "height": height,
+            "fps": fps,
+            "reported_frame_count": reported_frames,
             "decoded_frame_count": decoded,
             "duration_seconds": decoded / fps if fps else 0.0,
         },
         "model": {
-            "path": str(args.model), "device": detector.device,
+            "path": str(args.model),
+            "device": detector.device,
             "classes": detector.names,
         },
-        "configuration": {"stride": args.stride, "confidence": args.confidence,
-                           "imgsz": args.imgsz},
+        "configuration": {
+            "stride": args.stride,
+            "confidence": args.confidence,
+            "imgsz": args.imgsz,
+        },
         "performance": {
             "processed_frames": processed,
             "wall_seconds": wall_seconds,
@@ -110,8 +118,7 @@ def main() -> None:
             "frames_by_class": dict(class_frames),
             "boxes_by_class": dict(class_detections),
             "average_confidence_by_class": {
-                kind: confidence_sum[kind] / class_detections[kind]
-                for kind in class_detections
+                kind: confidence_sum[kind] / class_detections[kind] for kind in class_detections
             },
             "maximum_confidence_by_class": confidence_max,
             "first_frame_by_class": first_frame,
@@ -124,4 +131,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-

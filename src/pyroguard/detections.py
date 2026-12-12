@@ -23,4 +23,3 @@ class Detection:
         if value in {"smoke", "smokes"}:
             return "smoke"
         return value
-

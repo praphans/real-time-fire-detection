@@ -45,4 +45,3 @@ class TemporalAnalyzer:
         self._streaks.clear()
         self._missing.clear()
         self._active.clear()
-

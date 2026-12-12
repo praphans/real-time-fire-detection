@@ -1,16 +1,8 @@
-"""Launch PyroGuard directly from a source checkout."""
+"""Compatibility launcher for older PyroGuard commands."""
 
 from __future__ import annotations
 
-import sys
-from pathlib import Path
-
-
-SOURCE_ROOT = Path(__file__).resolve().parent / "src"
-sys.path.insert(0, str(SOURCE_ROOT))
-
-from pyroguard.main import main  # noqa: E402
-
+from main import main
 
 if __name__ == "__main__":
     main()

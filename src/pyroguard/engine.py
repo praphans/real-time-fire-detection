@@ -1,9 +1,9 @@
 """Background video/inference worker."""
 
+from collections.abc import Callable
 from dataclasses import dataclass
 from threading import Event, Thread, current_thread
 from time import monotonic, perf_counter
-from typing import Callable
 
 import numpy as np
 
@@ -24,11 +24,14 @@ class FrameResult:
 
 
 class DetectionEngine:
-    def __init__(self, config: DetectionConfig,
-                 on_frame: Callable[[FrameResult], None],
-                 on_event: Callable[[Detection], None],
-                 on_state: Callable[[str], None],
-                 on_error: Callable[[str], None]):
+    def __init__(
+        self,
+        config: DetectionConfig,
+        on_frame: Callable[[FrameResult], None],
+        on_event: Callable[[Detection], None],
+        on_state: Callable[[str], None],
+        on_error: Callable[[str], None],
+    ):
         self.config = config
         self.on_frame, self.on_event = on_frame, on_event
         self.on_state, self.on_error = on_state, on_error
@@ -105,8 +108,9 @@ class DetectionEngine:
                             self.on_event(max(candidates, key=lambda d: d.confidence))
                 frame_count += 1
                 elapsed = max(0.001, perf_counter() - started)
-                self.on_frame(FrameResult(frame, last_detections, info,
-                                          frame_count / elapsed, latency))
+                self.on_frame(
+                    FrameResult(frame, last_detections, info, frame_count / elapsed, latency)
+                )
                 if frame_period:
                     next_frame_at += frame_period
                     delay = next_frame_at - monotonic()
@@ -119,4 +123,3 @@ class DetectionEngine:
         finally:
             source.release()
             self._source = None
-

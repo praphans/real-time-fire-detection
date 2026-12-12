@@ -11,7 +11,7 @@
 5. Optional custom video, camera/RTSP, and model selection are available from
    the three-dot menu; normal operation does not require them.
 
-Events are stored locally in `events.sqlite3`. Alerts use the local
+Events are stored locally in `%LOCALAPPDATA%\PyroGuard\events.json`. Alerts use the local
 `mixkit-classic-alarm-995.wav` file through Windows `winsound` asynchronously
 and are rate-limited. Acknowledgement stops the current alarm and suppresses
 further alarms until the next start.

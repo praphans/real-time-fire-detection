@@ -5,7 +5,8 @@ Windows PowerShell, from the repository root:
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-python -m pip install -e ".[test]"
+python -m pip install -r requirements-dev.txt
+python -m pip install -e .
 ```
 
 Place compatible custom fire/smoke weights at `models/fire_smoke.pt`, or use
@@ -18,9 +19,9 @@ Start the desktop application:
 ```powershell
 pyroguard
 # or
-python -m pyroguard.main
+python main.py
 ```
 
 If PowerShell blocks activation, run the installed interpreter directly:
-`.venv\Scripts\python.exe -m pyroguard.main`.
+`.venv\Scripts\python.exe main.py`.
 

@@ -19,4 +19,3 @@ def test_missing_frames_clear_active_state():
     analyzer.update([detection("smoke")])
     analyzer.update([])
     assert "smoke" not in analyzer.update([]).active_types
-

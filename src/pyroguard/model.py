@@ -21,16 +21,18 @@ class UltralyticsFireSmokeDetector:
     """
 
     def __init__(self, config: DetectionConfig):
-        if not config.model_path:
+        model_path = config.model_path
+        if model_path is None:
             raise ModelError("No model weights configured")
         self.config = config
+        self.model_path = model_path
         self.model: Any = None
         self.names: dict[int, str] = {}
         self.device = "cpu"
         self.load()
 
     def load(self) -> None:
-        path = Path(self.config.model_path)
+        path = Path(self.model_path)
         if not path.is_file():
             raise ModelError(f"Model weights not found: {path}")
         try:
@@ -48,8 +50,7 @@ class UltralyticsFireSmokeDetector:
         normalized = {self._normalize(v) for v in self.names.values()}
         if not {"fire", "smoke"}.issubset(normalized):
             raise ModelError(
-                "Model must expose both fire/flame and smoke classes; "
-                f"found {sorted(normalized)}"
+                f"Model must expose both fire/flame and smoke classes; found {sorted(normalized)}"
             )
         self.device = self._select_device()
 
@@ -91,13 +92,10 @@ class UltralyticsFireSmokeDetector:
             xyxy = boxes.xyxy.cpu().numpy()
             confidences = boxes.conf.cpu().numpy()
             classes = boxes.cls.cpu().numpy().astype(int)
-            for coords, confidence, class_id in zip(xyxy, confidences, classes):
+            for coords, confidence, class_id in zip(xyxy, confidences, classes, strict=False):
                 label = self._normalize(self.names.get(int(class_id), "unknown"))
                 if label not in {"fire", "smoke"}:
                     continue
                 x1, y1, x2, y2 = (max(0, int(round(float(v)))) for v in coords)
-                detections.append(
-                    Detection(label, float(confidence), (x1, y1, x2, y2), utc_now())
-                )
+                detections.append(Detection(label, float(confidence), (x1, y1, x2, y2), utc_now()))
         return detections
-

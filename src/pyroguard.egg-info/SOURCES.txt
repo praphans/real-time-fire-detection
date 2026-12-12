@@ -2,6 +2,7 @@ README.md
 pyproject.toml
 src/pyroguard/__init__.py
 src/pyroguard/alerts.py
+src/pyroguard/app.py
 src/pyroguard/config.py
 src/pyroguard/detections.py
 src/pyroguard/engine.py
@@ -16,6 +17,8 @@ src/pyroguard.egg-info/dependency_links.txt
 src/pyroguard.egg-info/entry_points.txt
 src/pyroguard.egg-info/requires.txt
 src/pyroguard.egg-info/top_level.txt
+src/pyroguard/core/__init__.py
+src/pyroguard/core/paths.py
 tests/test_alerts.py
 tests/test_events.py
 tests/test_model.py

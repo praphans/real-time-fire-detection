@@ -2,7 +2,7 @@
 
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Iterator
+from typing import Any
 
 import numpy as np
 
@@ -25,7 +25,7 @@ class VideoInfo:
 class OpenCVSource:
     def __init__(self, source: str | int):
         self.source = source
-        self.capture = None
+        self.capture: Any = None
 
     def open(self) -> VideoInfo:
         try:
@@ -41,8 +41,15 @@ class OpenCVSource:
         height = int(self.capture.get(cv2.CAP_PROP_FRAME_HEIGHT) or 0)
         codec_value = int(self.capture.get(cv2.CAP_PROP_FOURCC) or 0)
         codec = "".join(chr((codec_value >> (8 * i)) & 0xFF) for i in range(4)).strip("\x00")
-        return VideoInfo(str(self.source), width, height, fps, count,
-                         count / fps if fps > 0 else 0.0, codec or "unknown")
+        return VideoInfo(
+            str(self.source),
+            width,
+            height,
+            fps,
+            count,
+            count / fps if fps > 0 else 0.0,
+            codec or "unknown",
+        )
 
     def read(self) -> tuple[bool, np.ndarray | None]:
         if self.capture is None:
@@ -69,8 +76,11 @@ def inspect_video(path: str | Path, sample_count: int = 12) -> tuple[VideoInfo, 
     info = source.open()
     samples: list[dict] = []
     try:
-        positions = [int(info.frame_count * i / max(1, sample_count - 1))
-                     for i in range(sample_count)] if info.frame_count else [0]
+        positions = (
+            [int(info.frame_count * i / max(1, sample_count - 1)) for i in range(sample_count)]
+            if info.frame_count
+            else [0]
+        )
         for position in positions:
             if info.frame_count:
                 position = min(position, info.frame_count - 1)
@@ -83,10 +93,14 @@ def inspect_video(path: str | Path, sample_count: int = 12) -> tuple[VideoInfo, 
                 fallback = position
                 source.seek_frame(position)
                 ok, frame = source.read()
-            samples.append({"requested_frame": requested, "decoded_frame": position if ok else None,
-                            "fallback_from": requested if fallback is not None else None,
-                            "shape": tuple(frame.shape) if ok and frame is not None else None})
+            samples.append(
+                {
+                    "requested_frame": requested,
+                    "decoded_frame": position if ok else None,
+                    "fallback_from": requested if fallback is not None else None,
+                    "shape": tuple(frame.shape) if ok and frame is not None else None,
+                }
+            )
     finally:
         source.release()
     return info, samples
-

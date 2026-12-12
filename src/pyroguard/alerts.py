@@ -1,9 +1,9 @@
 """Non-blocking local audio alert manager."""
 
-from threading import Lock
-from time import monotonic
 import logging
 from pathlib import Path
+from threading import Lock
+from time import monotonic
 
 from .detections import Detection
 
@@ -59,4 +59,3 @@ class AlertManager:
                 winsound.PlaySound(alias, winsound.SND_ALIAS | winsound.SND_ASYNC)
         except (ImportError, RuntimeError) as exc:
             logger.warning("Audio alert unavailable for %s: %s", kind, exc)
-

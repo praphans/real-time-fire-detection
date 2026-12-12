@@ -11,4 +11,3 @@ def test_invalid_video_is_rejected(tmp_path):
     invalid.write_bytes(b"not a video")
     with pytest.raises(VideoError):
         OpenCVSource(str(invalid)).open()
-

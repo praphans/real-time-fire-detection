@@ -1,2 +1,2 @@
 [console_scripts]
-pyroguard = pyroguard.main:main
+pyroguard = pyroguard.app:main
