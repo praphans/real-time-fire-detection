@@ -1,92 +1,36 @@
-﻿# PyroGuard
+# PyroGuard
 
-PyroGuard is a local Windows desktop monitor for fire and smoke detection from
-video files and cameras. It uses OpenCV for capture, a user-supplied trained
-Ultralytics fire/smoke model for inference, temporal persistence filtering,
-Windows audio alerts, and a local SQLite event history.
+A fire and smoke detection application for video files and cameras. It uses
+Python, OpenCV, and a compatible Ultralytics model trained to detect fire and
+smoke.
 
-## Features
-
-- MP4, AVI, MKV, MOV, and camera sources.
-- Background inference so the Tkinter UI remains responsive.
-- Fire/smoke boxes, confidence, processing FPS, and inference latency.
-- Temporal filtering, cooldown-limited asynchronous alarms, and acknowledgement.
-- Local `mixkit-classic-alarm-995.wav` alarm playback with stop/acknowledge.
-- CPU/GPU selection through the model backend and local SQLite history.
-- Fail-closed model validation: generic YOLO weights are not accepted.
-
-## Quick start
+## Installation
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-python -m pip install -e ".[test]"
-python -m pyroguard.main
+python -m pip install -e .
 ```
 
 ## Run
 
-.\.venv\Scripts\python.exe -m pyroguard.main
-
-## When .venv
-
-python -m pyroguard.main
-
-## event
-
-Pause: Temporarily halts both video playback and AI detection; press again to resume.
-
-Acknowledge: Silences the current alert and prevents it from repeating, while the system continues to detect and record events.
-
-Restart: Stops the current operation and initiates a fresh start using "Security-Fire.mp4" and the automated model.
-
-Put compatible weights at `models/fire_smoke.pt`. When the default video and
-weights exist, PyroGuard starts monitoring automatically without asking the
-user to select a source or change settings. The validated local model is
-documented in [MODEL_TRAINING.md](docs/MODEL_TRAINING.md) and is intentionally
-ignored by Git. Weights must contain both fire/flame and smoke classes. See
-[`docs/INSTALLATION.md`](docs/INSTALLATION.md) and
-[`docs/MODEL_TRAINING.md`](docs/MODEL_TRAINING.md).
-
-The dashboard automatically opens `Security-Fire.mp4` and starts detection.
-Optional source/model overrides are available from the three-dot menu.
-
-## Screenshots
-
-### Automatic monitoring dashboard
-
-![PyroGuard automatic monitoring dashboard](img.jpg)
-
-The dashboard opens the default video and model automatically, displays live
-detections, confidence, event history, alarm status, FPS, and latency.
-
-## Architecture and validation
-
-See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md),
-[`docs/USER_GUIDE.md`](docs/USER_GUIDE.md), and the audit and validation
-reports in `docs/`. The supplied `Security-Fire.mp4` is intentionally excluded
-from Git and must not be overwritten. Its runtime validation is pending an
-installed decoder and a licensed compatible model; no accuracy is fabricated.
-
-## Tests
-
 ```powershell
-pytest
+python pyroguard.py
 ```
 
-Unit tests use deterministic domain objects. Real-video validation is a
-separate manual/integration activity described in
-[`docs/SECURITY_FIRE_VIDEO_VALIDATION.md`](docs/SECURITY_FIRE_VIDEO_VALIDATION.md).
+If the virtual environment is not activated, run the virtual environment's
+Python directly:
 
-## Limitations and roadmap
+```powershell
+.\.venv\Scripts\python.exe pyroguard.py
+```
 
-The repository does not bundle weights or annotated ground truth. CPU inference
-has been measured on `Security-Fire.mp4`, but peak latency means guaranteed
-real-time performance still depends on target hardware and model settings.
-Future work should add an evaluated licensed model, camera reconnect policy,
-exportable event reports, and automated GUI/integration tests.
+## Required files
 
-## License
+- Place a compatible model at `models/fire_smoke.pt`.
+- Place the default video at `Security-Fire.mp4`.
+- The alarm sound uses `mixkit-classic-alarm-995.wav` (optional).
 
-No project license was present in the original repository. Model and dataset
-licenses must be verified before distribution.
+When the model and video are available, the application starts detection
+automatically. You can select another video, camera, or model from the
+application menu.
