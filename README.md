@@ -4,6 +4,12 @@ A fire and smoke detection application for video files and cameras. It uses
 Python, OpenCV, and a compatible Ultralytics model trained to detect fire and
 smoke.
 
+## Screenshots
+
+### Automatic monitoring dashboard
+
+![Automatic monitoring dashboard](img.jpg)
+
 ## Installation
 
 ```powershell
