@@ -8,7 +8,9 @@ smoke.
 
 ### Automatic monitoring dashboard
 
-![Automatic monitoring dashboard](img.jpg)
+<p align="center">
+  <img src="img.jpg" alt="Automatic monitoring dashboard" width="100%">
+</p>
 
 ## Installation
 
