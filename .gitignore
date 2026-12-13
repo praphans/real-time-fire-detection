@@ -15,4 +15,5 @@ build/
 dist/
 PyroGuard.spec
 Security-Fire.mp4
+.vscode/
 
